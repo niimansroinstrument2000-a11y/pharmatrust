@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Medicine — Pharmacy Trusted Agent</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">
+      <span class="logo-icon">💊</span>
+      TrustedAgent
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="medications.html">Medications</a></li>
+      <li><a href="pharmacies.html">Pharmacies</a></li>
+      <li><a href="checker.html" class="active">Verify</a></li>
+      <li id="navAuth"><a href="auth.html" class="btn-auth">Sign In</a></li>
+      <li id="navProfile" style="display:none;"><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <div class="checker-page">
+    <div style="text-align:center;margin-bottom:32px;">
+      <h1>Medicine Authenticity Checker</h1>
+      <p style="color:var(--gray-600);">Verify if a medication is genuine using its batch number and NAFDAC number.</p>
+      <span class="badge badge-gh" style="margin-top:8px;">🇬🇭 Ghana FDA / NAFDAC Verified</span>
+    </div>
+
+    <div class="checker-form">
+      <div class="form-group">
+        <label for="checkMedName">Medication Name</label>
+        <input type="text" id="checkMedName" placeholder="e.g. Lonart, Coartem, Amoxicillin" required>
+      </div>
+      <div class="form-group">
+        <label for="checkBatch">Batch Number</label>
+        <input type="text" id="checkBatch" placeholder="e.g. BATCH-2024-001" required>
+      </div>
+      <div class="form-group">
+        <label for="checkNafdac">NAFDAC Number (Ghana FDA)</label>
+        <input type="text" id="checkNafdac" placeholder="e.g. NFD/GH-2024-12345">
+      </div>
+      <div class="form-group">
+        <label for="checkManufacturer">Manufacturer (optional)</label>
+        <input type="text" id="checkManufacturer" placeholder="e.g. Danadana, Kinapharma">
+      </div>
+      <button class="btn btn-primary btn-lg" id="checkBtn" style="width:100%;">Verify Authenticity</button>
+    </div>
+
+    <!-- Result -->
+    <div class="checker-result" id="checkResult">
+      <div class="result-icon" id="resultIcon">✅</div>
+      <h3 id="resultTitle">Genuine</h3>
+      <p id="resultMessage">This medication appears to be authentic.</p>
+      <div id="resultDetails" style="margin-top:12px;font-size:0.9rem;color:var(--gray-600);"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:32px;padding:20px;background:var(--gold-light);border-radius:var(--radius);">
+      <h3 style="margin-bottom:8px;">⚠️ Important Notice</h3>
+      <p style="font-size:0.9rem;color:var(--gray-700);">This tool provides a preliminary verification only. Always consult a licensed pharmacist or the Ghana FDA for definitive authentication of your medication.</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      &copy; 2026 Pharmacy Trusted Agent. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/insforge.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/checker.js"></script>
+</body>
+</html>

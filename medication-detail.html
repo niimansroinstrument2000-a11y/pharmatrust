@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medication Detail — Pharmacy Trusted Agent</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">
+      <span class="logo-icon">💊</span>
+      TrustedAgent
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="medications.html" class="active">Medications</a></li>
+      <li><a href="pharmacies.html">Pharmacies</a></li>
+      <li><a href="checker.html">Verify</a></li>
+      <li id="navAuth"><a href="auth.html" class="btn-auth">Sign In</a></li>
+      <li id="navProfile" style="display:none;"><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <div class="detail-page">
+    <div id="medicationDetail">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      &copy; 2026 Pharmacy Trusted Agent. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/insforge.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/reviews.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const medId = params.get('id');
+    const container = document.getElementById('medicationDetail');
+
+    async function loadMedicationDetail() {
+      if (!medId) { container.innerHTML = '<div class="empty-state"><div class="empty-icon">❌</div><p>No medication ID provided.</p></div>'; return; }
+      try {
+        const med = await INSFORGE.from('medications').eq('id', medId).single().getData();
+        if (!med) throw new Error('Not found');
+
+        // Get pharmacy stockists
+        const stockists = await INSFORGE.from('pharmacy_medications')
+          .select('pharmacy_id,price_ghs,in_stock,pharmacies(name,city,region,id)')
+          .eq('medication_id', medId)
+          .limit(10)
+          .getData();
+
+        // Get reviews
+        const reviews = await INSFORGE.from('medication_reviews')
+          .eq('medication_id', medId)
+          .order('created_at', 'desc')
+          .getData();
+
+        const hasReviews = reviews.length > 0;
+        const avgRating = hasReviews
+          ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)
+          : '—';
+
+        container.innerHTML = `
+          <div class="detail-grid">
+            <div>
+              <img class="detail-image" src="${med.image_url || 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80'}" alt="${med.name}">
+            </div>
+            <div class="detail-info">
+              <h1>${med.name}</h1>
+              <div class="meta">
+                <span><strong>Generic:</strong> ${med.generic_name || 'N/A'}</span>
+                <span><strong>Category:</strong> <span class="badge badge-gh">${med.category || 'General'}</span></span>
+                ${med.requires_prescription ? '<span class="badge badge-warning">Prescription Required</span>' : '<span class="badge badge-verified">OTC Available</span>'}
+              </div>
+              <div class="meta">
+                <span><strong>Manufacturer:</strong> ${med.manufacturer || 'Various'}</span>
+                <span><strong>Dosage:</strong> ${med.dosage || 'As directed'}</span>
+              </div>
+              <div class="detail-price">₵${parseFloat(med.price_ghs || 0).toFixed(2)}</div>
+              <p class="description">${med.description || 'No description available.'}</p>
+              <button class="btn btn-secondary btn-sm" id="saveFavMed">♡ Save to Favorites</button>
+            </div>
+          </div>
+
+          <!-- Pharmacy Stockists -->
+          <div class="reviews-section">
+            <h3 style="margin-bottom:16px;">Available at These Pharmacies</h3>
+            ${stockists.length
+              ? `<div class="grid grid-3" style="margin-bottom:32px;">${stockists.map(s => `
+                <a href="pharmacy-detail.html?id=${s.pharmacies?.id}" class="card" style="padding:16px;">
+                  <div class="card-title">${s.pharmacies?.name || 'Unknown Pharmacy'}</div>
+                  <div class="card-subtitle">${s.pharmacies?.city || ''}, ${s.pharmacies?.region || ''}</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                    <span class="price">₵${parseFloat(s.price_ghs || 0).toFixed(2)}</span>
+                    <span class="badge ${s.in_stock ? 'badge-verified' : 'badge-suspicious'}">${s.in_stock ? 'In Stock' : 'Out of Stock'}</span>
+                  </div>
+                </a>`).join('')}</div>`
+              : '<p style="color:var(--gray-500);margin-bottom:32px;">No pharmacies currently listing this medication.</p>'}
+
+            <!-- Reviews -->
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px;">
+              <h3>Patient Reviews</h3>
+              <div><span class="stars">${'★'.repeat(Math.round(parseFloat(avgRating)))}${'☆'.repeat(5 - Math.round(parseFloat(avgRating)))}</span> <span style="color:var(--gray-600);font-size:0.9rem;">${avgRating} (${reviews.length} reviews)</span></div>
+            </div>
+
+            <!-- Review Form -->
+            ${INSFORGE.isAuthenticated ? `
+              <div class="review-form">
+                <h4 style="margin-bottom:12px;">Write a Review</h4>
+                <div class="star-input" id="medStarInput">
+                  <input type="radio" name="medRating" value="5" id="medStar5"><label for="medStar5">★</label>
+                  <input type="radio" name="medRating" value="4" id="medStar4"><label for="medStar4">★</label>
+                  <input type="radio" name="medRating" value="3" id="medStar3"><label for="medStar3">★</label>
+                  <input type="radio" name="medRating" value="2" id="medStar2"><label for="medStar2">★</label>
+                  <input type="radio" name="medRating" value="1" id="medStar1" checked><label for="medStar1">★</label>
+                </div>
+                <textarea id="medReviewText" placeholder="Share your experience with this medication..." style="margin-bottom:12px;"></textarea>
+                <button class="btn btn-primary btn-sm" id="submitMedReview">Submit Review</button>
+              </div>
+            ` : `<p style="color:var(--gray-500);margin-bottom:16px;"><a href="auth.html">Sign in</a> to write a review.</p>`}
+
+            <!-- Reviews List -->
+            <div id="medReviewsList">
+              ${hasReviews ? reviews.map(r => `
+                <div class="review-card">
+                  <div class="review-header">
+                    <span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+                    <span class="review-author">${r.user_id ? 'Patient' : 'Anonymous'}</span>
+                    <span class="review-date">${new Date(r.created_at).toLocaleDateString()}</span>
+                  </div>
+                  <div class="review-text">${r.comment || 'No comment.'}</div>
+                </div>
+              `).join('') : '<p style="color:var(--gray-500);">No reviews yet. Be the first!</p>'}
+            </div>
+          </div>
+        `;
+
+        // Wire up review submit
+        const submitBtn = document.getElementById('submitMedReview');
+        if (submitBtn) {
+          submitBtn.addEventListener('click', async () => {
+            const rating = parseInt(document.querySelector('input[name="medRating"]:checked').value);
+            const comment = document.getElementById('medReviewText').value.trim();
+            try {
+              await INSFORGE.insert('medication_reviews', [{
+                medication_id: medId,
+                user_id: INSFORGE.user?.id,
+                rating,
+                comment,
+              }]);
+              showToast('Review submitted!');
+              setTimeout(() => location.reload(), 1000);
+            } catch (e) {
+              showToast(e.message || 'Failed to submit review', 'error');
+            }
+          });
+        }
+
+        // Save favourite
+        const saveBtn = document.getElementById('saveFavMed');
+        if (saveBtn) {
+          saveBtn.addEventListener('click', async () => {
+            if (!INSFORGE.isAuthenticated) {
+              showToast('Please sign in to save favorites', 'error');
+              return;
+            }
+            try {
+              await INSFORGE.insert('user_favorites', [{
+                user_id: INSFORGE.user?.id,
+                item_type: 'medication',
+                item_id: medId,
+              }]);
+              saveBtn.textContent = '✓ Saved!';
+              saveBtn.disabled = true;
+              showToast('Saved to favorites');
+            } catch (e) {
+              showToast(e.message || 'Already saved', 'info');
+            }
+          });
+        }
+      } catch (e) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-icon">💊</div><p>Medication not found or an error occurred.</p></div>`;
+      }
+    }
+    loadMedicationDetail();
+  </script>
+</body>
+</html>

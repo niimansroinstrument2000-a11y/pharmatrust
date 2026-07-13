@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacies — Pharmacy Trusted Agent</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">
+      <span class="logo-icon">💊</span>
+      TrustedAgent
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="medications.html">Medications</a></li>
+      <li><a href="pharmacies.html" class="active">Pharmacies</a></li>
+      <li><a href="checker.html">Verify</a></li>
+      <li id="navAuth"><a href="auth.html" class="btn-auth">Sign In</a></li>
+      <li id="navProfile" style="display:none;"><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Pharmacies in Ghana</h2>
+        <span class="badge badge-verified">✓ Trusted & Verified</span>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="pharmSearch" placeholder="Search by name or city..." style="min-width:220px;">
+        <select id="regionFilter">
+          <option value="">All Regions</option>
+          <option value="Greater Accra">Greater Accra</option>
+          <option value="Ashanti">Ashanti</option>
+          <option value="Western">Western</option>
+          <option value="Eastern">Eastern</option>
+          <option value="Central">Central</option>
+          <option value="Volta">Volta</option>
+          <option value="Northern">Northern</option>
+          <option value="Upper East">Upper East</option>
+          <option value="Upper West">Upper West</option>
+          <option value="Bono">Bono</option>
+          <option value="Ahafo">Ahafo</option>
+          <option value="Bono East">Bono East</option>
+          <option value="Oti">Oti</option>
+          <option value="Western North">Western North</option>
+          <option value="North East">North East</option>
+          <option value="Savannah">Savannah</option>
+        </select>
+        <select id="verifiedFilter">
+          <option value="">All</option>
+          <option value="true">Verified Only</option>
+          <option value="false">Unverified</option>
+        </select>
+        <button class="btn btn-primary" id="pharmSearchBtn">Search</button>
+        <button class="btn btn-secondary" id="pharmClearBtn">Clear</button>
+      </div>
+
+      <div class="grid grid-3" id="pharmaciesGrid">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="logo-icon">💊</div>
+        <p style="margin-top:8px;">Pharmacy Trusted Agent — Helping Ghanaians find trusted pharmacies.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="medications.html">Medications</a></li>
+          <li><a href="pharmacies.html">Pharmacies</a></li>
+          <li><a href="checker.html">Authenticity Checker</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Pharmacy Trusted Agent. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/insforge.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/pharmacies.js"></script>
+</body>
+</html>

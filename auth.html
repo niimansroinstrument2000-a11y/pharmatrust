@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Pharmacy Trusted Agent</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">
+      <span class="logo-icon">💊</span>
+      TrustedAgent
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="medications.html">Medications</a></li>
+      <li><a href="pharmacies.html">Pharmacies</a></li>
+      <li><a href="checker.html">Verify</a></li>
+      <li><a href="auth.html" class="btn-auth">Sign In</a></li>
+    </ul>
+  </nav>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <h2>Welcome to TrustedAgent</h2>
+      <p class="subtitle">Sign in or create your account</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Sign In</button>
+        <button class="auth-tab" data-tab="register">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form active" id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+        <div class="auth-divider">or</div>
+        <p style="text-align:center;font-size:0.85rem;color:var(--gray-500);">
+          By continuing, you agree to our Terms of Service.
+        </p>
+      </form>
+
+      <!-- Register Form -->
+      <form class="auth-form" id="registerForm" autocomplete="off">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="Kwame Asante" required>
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="regPhone">Phone Number (Ghana)</label>
+          <input type="tel" id="regPhone" placeholder="+233 XX XXX XXXX">
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="••••••••" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/insforge.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

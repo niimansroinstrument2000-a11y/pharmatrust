@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Pharmacy Trusted Agent</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">
+      <span class="logo-icon">💊</span>
+      TrustedAgent
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="medications.html">Medications</a></li>
+      <li><a href="pharmacies.html">Pharmacies</a></li>
+      <li><a href="checker.html">Verify</a></li>
+      <li id="navAuth"><a href="auth.html" class="btn-auth">Sign In</a></li>
+      <li id="navProfile" style="display:none;"><a href="profile.html" class="active">Profile</a></li>
+    </ul>
+  </nav>
+
+  <div class="profile-page">
+    <div id="profileContent">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      &copy; 2026 Pharmacy Trusted Agent. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/insforge.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    const content = document.getElementById('profileContent');
+
+    async function loadProfile() {
+      if (!INSFORGE.isAuthenticated) {
+        content.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🔒</div>
+            <h3>Please Sign In</h3>
+            <p style="margin-bottom:16px;">You need to be signed in to view your profile.</p>
+            <a href="auth.html" class="btn btn-primary">Sign In</a>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const user = INSFORGE.user;
+        const name = user?.full_name || user?.user_metadata?.full_name || user?.email || 'Patient';
+        const email = user?.email || '';
+        const initial = name.charAt(0).toUpperCase();
+
+        // Load favorites
+        const favorites = await INSFORGE.from('user_favorites')
+          .eq('user_id', user?.id)
+          .order('created_at', 'desc')
+          .getData();
+
+        // Load reviews by user
+        const pharmReviews = await INSFORGE.from('reviews')
+          .eq('user_id', user?.id)
+          .order('created_at', 'desc')
+          .getData();
+        const medReviews = await INSFORGE.from('medication_reviews')
+          .eq('user_id', user?.id)
+          .order('created_at', 'desc')
+          .getData();
+
+        // Load check history
+        const checks = await INSFORGE.from('authenticity_checks')
+          .eq('user_id', user?.id)
+          .order('checked_at', 'desc')
+          .limit(10)
+          .getData();
+
+        content.innerHTML = `
+          <div class="profile-header">
+            <div class="profile-avatar">${initial}</div>
+            <div>
+              <h2>${name}</h2>
+              <p style="color:var(--gray-600);">${email}</p>
+              <span class="badge badge-gh">🇬🇭 Ghana</span>
+            </div>
+            <button class="btn btn-danger btn-sm" id="signOutBtn" style="margin-left:auto;">Sign Out</button>
+          </div>
+
+          <div class="profile-tabs">
+            <button class="profile-tab active" data-tab="favorites">♡ Favorites (${favorites.length})</button>
+            <button class="profile-tab" data-tab="reviews">⭐ Reviews (${pharmReviews.length + medReviews.length})</button>
+            <button class="profile-tab" data-tab="checks">✅ Check History (${checks.length})</button>
+          </div>
+
+          <div id="profileTabContent">
+            <!-- Favorites Tab -->
+            <div class="tab-panel active" id="tab-favorites">
+              ${favorites.length
+                ? `<div class="grid grid-3">${favorites.map(f => `
+                  <div class="card" style="padding:16px;display:flex;align-items:center;gap:12px;">
+                    <div style="flex:1;">
+                      <div style="font-weight:600;">${f.item_type === 'medication' ? '💊' : '🏪'} ${f.item_id}</div>
+                      <div style="font-size:0.85rem;color:var(--gray-500);">${f.item_type.charAt(0).toUpperCase() + f.item_type.slice(1)}</div>
+                    </div>
+                    <a href="${f.item_type}-detail.html?id=${f.item_id}" class="btn btn-secondary btn-sm">View</a>
+                  </div>`).join('')}</div>`
+                : '<div class="empty-state"><div class="empty-icon">♡</div><p>No favorites yet. Browse medications or pharmacies and save your favorites.</p></div>'}
+            </div>
+
+            <!-- Reviews Tab -->
+            <div class="tab-panel" id="tab-reviews" style="display:none;">
+              ${pharmReviews.length || medReviews.length
+                ? `<div>${[...pharmReviews.map(r => `
+                  <div class="review-card">
+                    <div class="review-header">
+                      <span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+                      <span class="review-author">Pharmacy Review</span>
+                      <span class="review-date">${new Date(r.created_at).toLocaleDateString()}</span>
+                    </div>
+                    <div class="review-text">${r.comment || 'No comment.'}</div>
+                  </div>`), ...medReviews.map(r => `
+                  <div class="review-card">
+                    <div class="review-header">
+                      <span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+                      <span class="review-author">Medication Review</span>
+                      <span class="review-date">${new Date(r.created_at).toLocaleDateString()}</span>
+                    </div>
+                    <div class="review-text">${r.comment || 'No comment.'}</div>
+                  </div>`),
+                ].join('')}</div>`
+                : '<div class="empty-state"><div class="empty-icon">⭐</div><p>You haven't written any reviews yet.</p></div>'}
+            </div>
+
+            <!-- Check History Tab -->
+            <div class="tab-panel" id="tab-checks" style="display:none;">
+              ${checks.length
+                ? `<div>${checks.map(c => `
+                  <div class="card" style="padding:16px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                    <div>
+                      <div style="font-weight:600;">${c.medication_name}</div>
+                      <div style="font-size:0.85rem;color:var(--gray-500);">Batch: ${c.batch_number || 'N/A'} | ${new Date(c.checked_at).toLocaleDateString()}</div>
+                    </div>
+                    <span class="badge ${c.result === 'genuine' ? 'badge-verified' : c.result === 'suspicious' ? 'badge-suspicious' : 'badge-warning'}">
+                      ${c.result === 'genuine' ? '✓ Genuine' : c.result === 'suspicious' ? '⚠ Suspicious' : '🔍 Not Found'}
+                    </span>
+                  </div>`).join('')}</div>`
+                : '<div class="empty-state"><div class="empty-icon">✅</div><p>No authenticity checks yet. Use the checker to verify medications.</p></div>'}
+            </div>
+          </div>
+        `;
+
+        // Tab switching
+        document.querySelectorAll('.profile-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+            tab.classList.add('active');
+            document.getElementById(`tab-${tab.dataset.tab}`).style.display = 'block';
+          });
+        });
+
+        // Sign out
+        document.getElementById('signOutBtn').addEventListener('click', () => {
+          INSFORGE.signOut();
+        });
+
+      } catch (e) {
+        content.innerHTML = `<div class="empty-state"><div class="empty-icon">❌</div><p>Error loading profile: ${e.message}</p></div>`;
+      }
+    }
+    loadProfile();
+  </script>
+</body>
+</html>

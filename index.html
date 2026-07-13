@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy Trusted Agent — Ghana</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="logo">
+      <span class="logo-icon">💊</span>
+      TrustedAgent
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="medications.html">Medications</a></li>
+      <li><a href="pharmacies.html">Pharmacies</a></li>
+      <li><a href="checker.html">Verify</a></li>
+      <li id="navAuth"><a href="auth.html" class="btn-auth">Sign In</a></li>
+      <li id="navProfile" style="display:none;"><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Your Trusted Pharmacy Partner in Ghana</h1>
+      <p>Find genuine medications, verified pharmacies, and check medicine authenticity — all in one place.</p>
+      <form class="search-bar" id="heroSearch" action="medications.html" method="get">
+        <input type="text" name="q" placeholder="Search medications, pharmacies..." aria-label="Search">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Featured Medications -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Popular Medications in Ghana</h2>
+        <a href="medications.html" class="btn btn-secondary btn-sm">View All</a>
+      </div>
+      <div class="grid grid-4" id="featuredMeds">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted Pharmacies -->
+  <section class="section" style="background:var(--gray-100);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Verified Pharmacies</h2>
+        <a href="pharmacies.html" class="btn btn-secondary btn-sm">View All</a>
+      </div>
+      <div class="grid grid-3" id="featuredPharmacies">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Actions -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        <a href="medications.html" class="card" style="padding:24px;text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:8px;">💊</div>
+          <h3 style="margin-bottom:4px;">Browse Medications</h3>
+          <p style="color:var(--gray-600);font-size:0.9rem;">Search by name, category, or condition</p>
+        </a>
+        <a href="pharmacies.html" class="card" style="padding:24px;text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:8px;">🏪</div>
+          <h3 style="margin-bottom:4px;">Find a Pharmacy</h3>
+          <p style="color:var(--gray-600);font-size:0.9rem;">Locate trusted pharmacies near you</p>
+        </a>
+        <a href="checker.html" class="card" style="padding:24px;text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:8px;">✅</div>
+          <h3 style="margin-bottom:4px;">Verify Medicine</h3>
+          <p style="color:var(--gray-600);font-size:0.9rem;">Check authenticity by batch or NAFDAC number</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section" style="background:linear-gradient(135deg,var(--green),var(--green-dark));color:var(--white);">
+    <div class="container">
+      <div class="grid grid-3" style="text-align:center;">
+        <div>
+          <div style="font-size:2.5rem;font-weight:800;" id="statMeds">—</div>
+          <div style="opacity:0.9;">Medications Listed</div>
+        </div>
+        <div>
+          <div style="font-size:2.5rem;font-weight:800;" id="statPharmacies">—</div>
+          <div style="opacity:0.9;">Trusted Pharmacies</div>
+        </div>
+        <div>
+          <div style="font-size:2.5rem;font-weight:800;" id="statChecks">—</div>
+          <div style="opacity:0.9;">Authenticity Checks</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="logo-icon">💊</div>
+        <p style="margin-top:8px;">Pharmacy Trusted Agent helps Ghanaians find genuine medications and trusted pharmacies.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="medications.html">Medications</a></li>
+          <li><a href="pharmacies.html">Pharmacies</a></li>
+          <li><a href="checker.html">Authenticity Checker</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Report a Pharmacy</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ghana</h4>
+        <ul>
+          <li><span style="color:var(--gold);">🇬🇭</span> Trusted by thousands</li>
+          <li>Accra · Kumasi · Tamale</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Pharmacy Trusted Agent. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/insforge.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    async function loadHomePage() {
+      try {
+        const [meds, pharms] = await Promise.all([
+          INSFORGE.from('medications').order('created_at', 'desc').limit(4).getData(),
+          INSFORGE.from('pharmacies').eq('is_verified', true).limit(3).getData()
+        ]);
+
+        document.getElementById('featuredMeds').innerHTML = meds.length
+          ? meds.map(m => `
+            <a href="medication-detail.html?id=${m.id}" class="card med-card">
+              <img class="card-img" src="${m.image_url || 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80'}" alt="${m.name}" loading="lazy">
+              <div class="card-body">
+                <div class="card-title">${m.name}</div>
+                <div class="card-subtitle">${m.generic_name || ''}</div>
+                <div class="price">₵${parseFloat(m.price_ghs || 0).toFixed(2)}</div>
+              </div>
+            </a>`).join('')
+          : '<div class="empty-state"><div class="empty-icon">💊</div><p>No medications yet</p></div>';
+
+        document.getElementById('featuredPharmacies').innerHTML = pharms.length
+          ? pharms.map(p => `
+            <a href="pharmacy-detail.html?id=${p.id}" class="card pharm-card" style="position:relative;">
+              <img class="card-img" src="${p.image_url || 'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400&q=80'}" alt="${p.name}" loading="lazy">
+              <span class="badge badge-verified" style="position:absolute;top:10px;right:10px;">✓ Verified</span>
+              <div class="card-body">
+                <div class="card-title">${p.name}</div>
+                <div class="card-subtitle">${p.city || ''}, ${p.region || 'Ghana'}</div>
+                <div style="font-size:0.85rem;color:var(--gray-600);">${p.phone || ''}</div>
+              </div>
+            </a>`).join('')
+          : '<div class="empty-state"><div class="empty-icon">🏪</div><p>No pharmacies yet</p></div>';
+
+        // Stats
+        const allMeds = await INSFORGE.from('medications').select('id').getData();
+        const allPharms = await INSFORGE.from('pharmacies').select('id').getData();
+        const allChecks = await INSFORGE.from('authenticity_checks').select('id').getData();
+        document.getElementById('statMeds').textContent = allMeds.length || '0';
+        document.getElementById('statPharmacies').textContent = allPharms.length || '0';
+        document.getElementById('statChecks').textContent = allChecks.length || '0';
+      } catch (e) {
+        document.getElementById('featuredMeds').innerHTML =
+          '<div class="empty-state"><div class="empty-icon">💊</div><p>Unable to load data. Make sure the database is set up.</p></div>';
+        document.getElementById('featuredPharmacies').innerHTML = '';
+      }
+    }
+    loadHomePage();
+  </script>
+</body>
+</html>
